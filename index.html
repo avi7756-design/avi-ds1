@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#playbook -->
+<html lang="he" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המדריך הפשוט - VVIX Sniper v9.2</title>
+<link href="./המדריך הפשוט - VVIX Sniper v9.2_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg:     #07080f;
+  --bg1:    #0d0f1c;
+  --bg2:    #12152a;
+  --bg3:    #181b30;
+  --border: #1f2340;
+  --text:   #e8eaf6;
+  --muted:  #5c6394;
+  --cyan:   #38bdf8;
+  --green:  #4ade80;
+  --yellow: #facc15;
+  --red:    #f87171;
+  --orange: #fb923c;
+  --purple: #a78bfa;
+  --font:   'Nunito', sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;direction:rtl;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(160deg,#0a0c1c 0%,#0f1428 50%,#07080f 100%);
+  padding:60px 48px 52px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  top:-200px;left:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(56,189,248,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);
+  border-radius:30px;padding:5px 16px;margin-bottom:20px;
+  font-size:11px;font-family:var(--mono);color:var(--cyan);letter-spacing:2px;text-transform:uppercase;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-size:48px;font-weight:900;letter-spacing:-2px;margin-bottom:12px;line-height:1.1;}
+.hero h1 span{color:var(--cyan);}
+.hero p{font-size:17px;color:var(--muted);max-width:600px;line-height:1.7;}
+
+/* NAV */
+.sticky-nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(7,8,15,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 48px;display:flex;gap:0;overflow-x:auto;
+}
+.sticky-nav a{
+  padding:16px 16px;font-size:13px;font-weight:700;
+  color:var(--muted);text-decoration:none;
+  border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;
+}
+.sticky-nav a:hover{color:var(--cyan);border-bottom-color:var(--cyan);}
+
+/* LAYOUT */
+.wrap{max-width:1060px;margin:0 auto;padding:56px 48px;}
+section{margin-bottom:80px;scroll-margin-top:68px;}
+.stag{animation:fadeUp 0.5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.s-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px;font-family:var(--mono);}
+.s-title{font-size:32px;font-weight:900;margin-bottom:10px;letter-spacing:-0.5px;}
+.s-intro{font-size:15px;color:var(--muted);margin-bottom:32px;max-width:700px;line-height:1.8;}
+
+/* TOOLTIP */
+[data-tip]{
+  border-bottom:1px dashed rgba(56,189,248,0.5);
+  color:var(--cyan);cursor:help;position:relative;
+}
+[data-tip]:hover::after{
+  content:attr(data-tip);
+  position:absolute;bottom:calc(100% + 10px);right:-8px;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;
+  font-size:12px;color:var(--text);line-height:1.6;
+  width:230px;z-index:999;
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  font-family:var(--font);font-weight:600;
+}
+
+/* TERM CARDS */
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.tc{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  transition:transform 0.2s,border-color 0.2s;
+  animation:fadeUp 0.4s ease both;
+}
+.tc:hover{transform:translateY(-4px);border-color:rgba(56,189,248,0.3);}
+.tc:nth-child(1){animation-delay:0.05s;}
+.tc:nth-child(2){animation-delay:0.1s;}
+.tc:nth-child(3){animation-delay:0.15s;}
+.tc:nth-child(4){animation-delay:0.2s;}
+.tc:nth-child(5){animation-delay:0.25s;}
+.tc:nth-child(6){animation-delay:0.3s;}
+.tc:nth-child(7){animation-delay:0.35s;}
+.tc:nth-child(8){animation-delay:0.4s;}
+.tc-icon{font-size:36px;margin-bottom:14px;}
+.tc-num{font-family:var(--mono);font-size:10px;color:var(--border);font-weight:700;margin-bottom:6px;letter-spacing:2px;}
+.tc-name{font-size:20px;font-weight:900;margin-bottom:3px;}
+.tc-en{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.tc-body{font-size:14px;line-height:1.75;margin-bottom:14px;}
+.tc-body strong{color:var(--cyan);}
+.tc-tip{background:rgba(250,204,21,0.05);border:1px solid rgba(250,204,21,0.15);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted);line-height:1.6;}
+.tc-tip::before{content:'💡 ';}
+.tc-now{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2);
+  border-radius:6px;padding:4px 10px;margin-top:10px;
+  font-family:var(--mono);font-size:11px;color:var(--cyan);
+}
+
+/* TRAFFIC LIGHT */
+.traffic{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;}
+.tl{border-radius:var(--radius);padding:24px 18px;text-align:center;border:1px solid;
+  animation:fadeUp 0.4s ease both;}
+.tl:nth-child(1){animation-delay:0.1s;background:rgba(74,222,128,0.05);border-color:rgba(74,222,128,0.25);}
+.tl:nth-child(2){animation-delay:0.15s;background:rgba(250,204,21,0.05);border-color:rgba(250,204,21,0.25);}
+.tl:nth-child(3){animation-delay:0.2s;background:rgba(248,113,113,0.05);border-color:rgba(248,113,113,0.25);}
+.tl:nth-child(4){animation-delay:0.25s;background:rgba(167,139,250,0.05);border-color:rgba(167,139,250,0.25);}
+.tl-face{font-size:44px;margin-bottom:12px;}
+.tl-vix{font-family:var(--mono);font-size:15px;font-weight:700;margin-bottom:6px;}
+.tl-name{font-size:14px;font-weight:800;margin-bottom:10px;}
+.tl-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.tl-action{display:inline-block;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;font-family:var(--mono);}
+.ta-g{background:rgba(74,222,128,0.12);color:var(--green);}
+.ta-y{background:rgba(250,204,21,0.12);color:var(--yellow);}
+.ta-r{background:rgba(248,113,113,0.12);color:var(--red);}
+.ta-p{background:rgba(167,139,250,0.12);color:var(--purple);}
+
+/* STEPS */
+.steps-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.step{display:flex;gap:22px;padding:28px 32px;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.step-num{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:17px;font-weight:700;
+  background:rgba(56,189,248,0.08);border:2px solid rgba(56,189,248,0.25);color:var(--cyan);
+}
+.step-body{flex:1;}
+.step-title{font-size:18px;font-weight:800;margin-bottom:6px;}
+.step-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:10px;}
+.step-cmd{
+  font-family:var(--mono);font-size:12px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;padding:10px 16px;color:var(--cyan);
+}
+.step-warn{
+  font-size:13px;margin-top:10px;
+  background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.2);
+  border-radius:8px;padding:10px 14px;color:var(--text);
+}
+.step-time{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:8px;}
+
+/* SCORE BAR */
+.score-bar{display:flex;height:76px;border-radius:var(--radius);overflow:hidden;margin:24px 0;box-shadow:var(--shadow);}
+.sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+.sb.fail{background:rgba(248,113,113,0.12);flex:55;}
+.sb.warn{background:rgba(251,146,60,0.12);flex:30;}
+.sb.pass{background:rgba(74,222,128,0.12);flex:15;}
+.sb-n{font-family:var(--mono);font-size:19px;font-weight:800;}
+.sb-l{font-size:12px;font-weight:700;}
+
+/* CRIT */
+.crit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.crit{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;}
+.crit-pct{font-family:var(--mono);font-size:28px;font-weight:900;color:var(--cyan);margin-bottom:6px;}
+.crit-name{font-size:13px;font-weight:800;margin-bottom:6px;}
+.crit-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* VETO */
+.veto-wrap{background:rgba(248,113,113,0.04);border:2px solid rgba(248,113,113,0.2);border-radius:var(--radius);padding:30px;}
+.veto-title{font-size:22px;font-weight:900;color:var(--red);margin-bottom:22px;}
+.veto-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.veto-key{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;flex:1;min-width:190px;}
+.vk-i{font-size:24px;margin-bottom:8px;}
+.vk-t{font-size:15px;font-weight:800;margin-bottom:4px;}
+.vk-d{font-size:12px;color:var(--muted);}
+.veto-plus{font-size:30px;color:var(--muted);flex-shrink:0;}
+.veto-result{background:rgba(248,113,113,0.08);border-radius:10px;padding:16px 20px;font-size:14px;line-height:1.7;}
+
+/* RISK */
+.risk-formula{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0;}
+.rf{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 24px;text-align:center;min-width:150px;}
+.rf-l{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;font-family:var(--mono);}
+.rf-v{font-family:var(--mono);font-size:28px;font-weight:800;color:var(--cyan);}
+.rf-op{font-size:34px;color:var(--muted);}
+.rf.res{background:rgba(74,222,128,0.06);border-color:rgba(74,222,128,0.25);}
+.rf.res .rf-v{color:var(--green);}
+
+/* IBKR GRID */
+.ib-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ib-card{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:24px;}
+.ib-l{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;font-family:var(--mono);}
+.ib-v{font-family:var(--mono);font-size:28px;font-weight:800;color:var(--cyan);margin-bottom:8px;}
+.ib-d{font-size:13px;color:var(--muted);line-height:1.65;}
+.ib-d strong{color:var(--text);}
+
+/* PLAYBOOK */
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pb-card{background:var(--bg1);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.pb-head{padding:14px 20px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.pb-head.on{background:rgba(74,222,128,0.08);color:var(--green);border-bottom:1px solid rgba(74,222,128,0.2);}
+.pb-head.off{background:rgba(248,113,113,0.08);color:var(--red);border-bottom:1px solid rgba(248,113,113,0.2);}
+.pb-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--bg2);}
+.pb-row:last-child{border-bottom:none;}
+.pb-name{font-size:13px;font-weight:800;}
+.pb-why{font-size:11px;color:var(--muted);margin-top:2px;}
+.pb-b{font-size:10px;font-weight:800;padding:4px 11px;border-radius:20px;font-family:var(--mono);white-space:nowrap;}
+.b-on{background:rgba(74,222,128,0.12);color:var(--green);}
+.b-off{background:rgba(248,113,113,0.12);color:var(--red);}
+
+/* ANOMALY */
+.anom-list{display:flex;flex-direction:column;gap:14px;}
+.anom{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.anom-top{display:grid;grid-template-columns:56px 1fr 1fr 1fr;background:var(--bg2);border-bottom:1px solid var(--border);}
+.at-cell{padding:16px 18px;border-right:1px solid var(--border);}
+.at-cell:first-child{border-right:none;display:flex;align-items:center;justify-content:center;font-size:30px;}
+.at-l{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;font-family:var(--mono);}
+.at-v{font-size:13px;font-weight:700;}
+
+/* TROUBLE TABLE */
+.t-table{width:100%;border-collapse:collapse;}
+.t-table th{background:var(--bg2);padding:10px 18px;text-align:right;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+.t-table td{padding:13px 18px;border-bottom:1px solid var(--bg2);font-size:13px;vertical-align:top;}
+.t-table tr:last-child td{border-bottom:none;}
+.t-table tr:hover td{background:rgba(255,255,255,0.02);}
+.t-prob{color:var(--red);font-family:var(--mono);font-size:12px;}
+.t-cmd{font-family:var(--mono);font-size:11px;color:var(--cyan);background:var(--bg3);border-radius:4px;padding:2px 8px;display:inline-block;margin-top:4px;}
+
+/* ALERT */
+.alert{padding:14px 20px;border-radius:10px;font-size:14px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;line-height:1.7;}
+.alert.r{background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.2);}
+.alert.g{background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);}
+.alert.y{background:rgba(250,204,21,0.06);border:1px solid rgba(250,204,21,0.2);}
+.alert.b{background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2);}
+.ai{font-size:18px;flex-shrink:0;margin-top:2px;}
+
+/* DIVIDER */
+.sec-div{border:none;border-top:1px solid var(--border);margin:0 0 80px;}
+
+footer{background:var(--bg1);border-top:1px solid var(--border);padding:28px 48px;text-align:center;font-size:12px;color:var(--muted);font-family:var(--mono);}
+
+@media(max-width:700px){
+  .hero{padding:32px 24px;} .hero h1{font-size:32px;}
+  .wrap{padding:28px 20px;}
+  .sticky-nav{padding:0 20px;}
+  .terms-grid,.traffic,.crit-grid,.ib-grid,.pb-grid{grid-template-columns:1fr;}
+  .risk-formula{flex-direction:column;align-items:flex-start;}
+  .anom-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="live-dot"></span> מדריך אישי מלא · v9.2 · 01.04.2026</div>
+  <h1>VVIX Swing <span>Sniper</span></h1>
+  <p>כל מושג מוסבר בפשטות - כולל דוגמאות מהחיים, אינפוגרפיקה, והסברים שגם ילד יבין. רחף על מושג כחול לקבל הסבר מהיר.</p>
+</div>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#terms">📖 מושגים</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#traffic">🚦 רמזור</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#morning">🌅 שגרת בוקר</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#etf">📊 ציון ETF</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#veto">🔐 Veto</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#risk">💰 סיכון</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#ibkr">🏦 IBKR</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#playbook">📋 Playbook</a>
+  <a href="file:///C:/Users/Avi/Downloads/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_VVIX_Sniper_v9.2_1.html#anomalies">⚡ אנומליות</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════════════ 1. מושגים ═══════════════ -->
+<section id="terms">
+  <div class="s-tag">הבסיס לכל דבר</div>
+  <div class="s-title">📖 מילון מושגים - 8 מושגים שצריך להכיר</div>
+  <p class="s-intro">לכל מושג: הסבר פשוט, דוגמה מהחיים, וערך עכשווי. <span data-tip="רחף על מילה כחולה - יופיע הסבר קצר">רחף על מילה כחולה</span> לקבל הסבר מהיר בכל מקום במדריך.</p>
+
+  <div class="terms-grid">
+
+    <div class="tc">
+      <div class="tc-num">01</div>
+      <div class="tc-icon">😰</div>
+      <div class="tc-name">VIX - מדד הפחד</div>
+      <div class="tc-en">VOLATILITY INDEX</div>
+      <div class="tc-body">מספר שמודד <strong>כמה משקיעים בעולם מפחדים</strong> שהשוק יירד בחודש הקרוב. מחושב אוטומטית מהמחיר שאנשים משלמים על "ביטוח" לתיק שלהם.</div>
+      <div class="tc-tip">כמו מדחום גוף: VIX=12 = בריא לגמרי. VIX=25 = חום מעל 38. VIX=40 = חולה מאוד - שוכבים בבית.</div>
+      <div class="tc-now">📍 עכשיו: ~25 = STRESS</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">02</div>
+      <div class="tc-icon">🤯</div>
+      <div class="tc-name">VVIX - פחד מהפחד</div>
+      <div class="tc-en">VOLATILITY OF VOLATILITY</div>
+      <div class="tc-body">מודד <strong>כמה מהר ה-VIX עצמו קופץ</strong>. כש-VVIX גבוה - לא רק שיש פחד, אלא הפחד לא יציב ומשתנה בטירוף כל שעה.</div>
+      <div class="tc-tip">אם VIX הוא מדחום - VVIX הוא כמה מהר המדחום קופץ. VVIX=116 = המדחום עולה ויורד בלי סיבה ברורה.</div>
+      <div class="tc-now">📍 עכשיו: ~116 = קיצוני</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">03</div>
+      <div class="tc-icon">🧺</div>
+      <div class="tc-name">ETF - קרן סל</div>
+      <div class="tc-en">EXCHANGE TRADED FUND</div>
+      <div class="tc-body">במקום לקנות מניה אחת - קונים <strong>סל של הרבה מניות יחד</strong>. אם חברה אחת נכשלת - השאר מחזיקות. פחות סיכון, יותר יציבות.</div>
+      <div class="tc-tip">כמו לקנות "סל ירקות" במקום עגבנייה אחת. אם העגבנייה רקובה - עדיין יש גזר, מלפפון ופלפל.</div>
+      <div class="tc-now">📍 הדשבורד סורק 9 קרנות</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">04</div>
+      <div class="tc-icon">⬇️</div>
+      <div class="tc-name">Backwardation</div>
+      <div class="tc-en">TERM STRUCTURE INVERSION</div>
+      <div class="tc-body">בדרך כלל הפחד לעתיד רחוק יקר יותר מהפחד להיום. <strong>כשזה מתהפך</strong> - השוק מצפה לסערה עכשיו, לא בחודשים הקרובים.</div>
+      <div class="tc-tip">כמו ביטוח רכב: שנתי יקר מחודשי. אם חודשי פתאום יקר יותר - כנראה שמשהו רע קורה עכשיו.</div>
+      <div class="tc-now">📍 עכשיו: פעיל = סימן אזהרה ⚠️</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">05</div>
+      <div class="tc-icon">📏</div>
+      <div class="tc-name">MA-50 - ממוצע נע</div>
+      <div class="tc-en">50-DAY MOVING AVERAGE</div>
+      <div class="tc-body">ממוצע המחיר של <strong>50 הימים האחרונים</strong>. קו שמראה את הכיוון הכללי. מחיר מעל הקו = מגמה חיובית, מתחת = שלילית.</div>
+      <div class="tc-tip">כמו ממוצע ציוני מבחנים של חצי שנה. ציון הבחינה האחרון מעל הממוצע = אתה בכיוון הנכון.</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">06</div>
+      <div class="tc-icon">🏎️</div>
+      <div class="tc-name">RS Score - חוזק יחסי</div>
+      <div class="tc-en">RELATIVE STRENGTH vs SPY</div>
+      <div class="tc-body">השוואה בין <strong>ביצועי קרן לשוק הכללי (SPY)</strong>. RS חיובי = הקרן טובה יותר מהשוק. RS שלילי = גרועה ממנו.</div>
+      <div class="tc-tip">כמו מקום בתחרות ריצה. RS=+5% = הגעת 5% מהר יותר מממוצע כל הרצים.</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">07</div>
+      <div class="tc-icon">📊</div>
+      <div class="tc-name">SPY - מדד השוק</div>
+      <div class="tc-en">S&amp;P 500 ETF</div>
+      <div class="tc-body">קרן שמייצגת את <strong>500 החברות הגדולות בארה"ב</strong>. כשאומרים "השוק ירד 3%" - מתכוונים ש-SPY ירד 3%.</div>
+      <div class="tc-tip">כמו ממוצע ציוני הכיתה. SPY ירד 3% = כל הכיתה קיבלה 3 נקודות פחות.</div>
+      <div class="tc-now">📍 עכשיו: ~$650 (-4.6% היום)</div>
+    </div>
+
+    <div class="tc">
+      <div class="tc-num">08</div>
+      <div class="tc-icon">💡</div>
+      <div class="tc-name">אנומליה - הזדמנות</div>
+      <div class="tc-en">MARKET ANOMALY</div>
+      <div class="tc-body"><strong>דפוס חוזר בשוק</strong> שמאפשר להרוויח יותר מהממוצע. מבוסס על מאות מחקרים. לא עובד תמיד, אבל הסטטיסטיקה בעדנו.</div>
+      <div class="tc-tip">כמו לדעת שכל יום שני אחרי גשם - יש פקק בכביש 6. לא תמיד, אבל מספיק פעמים כדי לתכנן מסלול חלופי.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ 2. רמזור ═══════════════ -->
+<section id="traffic">
+  <div class="s-tag">החלטה ראשית</div>
+  <div class="s-title">🚦 רמזור השוק - 4 מצבים</div>
+  <p class="s-intro">זה הדבר הראשון שמסתכלים עליו כל בוקר. הצבע אומר לך מה לעשות - לא צריך לחשב שום דבר נוסף.</p>
+
+  <div class="traffic">
+    <div class="tl">
+      <div class="tl-face">😊</div>
+      <div class="tl-vix" style="color:var(--green);">VIX פחות מ-20</div>
+      <div class="tl-name" style="color:var(--green);">NORMAL</div>
+      <div class="tl-desc">שוק שקט ורגוע. הזמן הכי טוב לחפש הזדמנויות ולסחור.</div>
+      <span class="tl-action ta-g">✅ סחור בחופשיות</span>
+    </div>
+    <div class="tl">
+      <div class="tl-face">😐</div>
+      <div class="tl-vix" style="color:var(--yellow);">VIX 20-24</div>
+      <div class="tl-name" style="color:var(--yellow);">CAUTION</div>
+      <div class="tl-desc">מתח מתחיל לעלות. לא בפאניקה, אבל כדאי להיות זהיר.</div>
+      <span class="tl-action ta-y">⚠️ חצי פוזיציות</span>
+    </div>
+    <div class="tl">
+      <div class="tl-face">😰</div>
+      <div class="tl-vix" style="color:var(--red);">VIX 25-34</div>
+      <div class="tl-name" style="color:var(--red);">STRESS</div>
+      <div class="tl-desc">פחד גבוה בשוק. ירידות חדות אפשריות. אתה כרגע בשלב הזה!</div>
+      <span class="tl-action ta-r">⛔ אל תיכנס</span>
+    </div>
+    <div class="tl">
+      <div class="tl-face">😱</div>
+      <div class="tl-vix" style="color:var(--purple);">VIX מעל 35</div>
+      <div class="tl-name" style="color:var(--purple);">EXTREME</div>
+      <div class="tl-desc">פאניקה מלאה. קריסת שוק. קורה פעם בכמה שנים.</div>
+      <span class="tl-action ta-p">🔴 100% מזומן</span>
+    </div>
+  </div>
+
+  <div class="alert r" style="margin-top:20px;">
+    <span class="ai">📍</span>
+    <div><strong>המצב עכשיו (01.04.2026):</strong> VIX ~25 = אתה ב-STRESS MODE. לא קונים עמדות חדשות. חכה ש-VIX ירד מתחת ל-25.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3. שגרת בוקר ═══════════════ -->
+<section id="morning">
+  <div class="s-tag">כל יום לפני 16:30</div>
+  <div class="s-title">🌅 שגרת בוקר - 5 צעדים, 5 דקות</div>
+  <p class="s-intro">עשה את זה כל בוקר לפני פתיחת השוק האמריקאי (16:30 שעון ישראל).</p>
+
+  <div class="steps-card">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">הפעל את "השרת"</div>
+        <div class="step-desc">לחץ פעמיים על הקובץ הכחול בשולחן העבודה. ייפתח חלון שחור - <strong>זה השרת שמחבר אותך לבנק. אל תסגור אותו!</strong></div>
+        <div class="step-cmd">📁 לחץ פעמיים: START_IBKR.bat על שולחן העבודה</div>
+        <div class="step-warn">✅ חכה עד שרואים בחלון השחור: "Open https://localhost:5000 to login"</div>
+        <div class="step-time">⏱ כ-15 שניות</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">פתח Chrome והתחבר</div>
+        <div class="step-desc">פתח Google Chrome וכתוב את הכתובת הבאה בשורת הכתובת. אם Chrome מציג <strong>דף אדום עם אזהרה</strong> - לחץ "פרטים נוספים" ואחר כך "המשך ל-localhost".</div>
+        <div class="step-cmd">🌐 כתוב בשורת הכתובת: https://localhost:5000</div>
+        <div class="step-time">⏱ כ-20 שניות</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">הכנס סיסמה ואשר בטלפון</div>
+        <div class="step-desc">הכנס שם משתמש וסיסמה. <strong>מיד אחרי לחיצת Login</strong> - פתח את הטלפון ואשר את ההתראה מ-IBKR.</div>
+        <div class="step-warn">⚠️ יש לך 60 שניות בלבד! אם עבר הזמן - לחץ "Resend notification" ונסה שוב.</div>
+        <div class="step-time">⏱ כ-30 שניות</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">פתח הדשבורד</div>
+        <div class="step-desc">כשמופיעה ההודעה <strong>"Client login succeeds"</strong> - כתוב את הכתובת הבאה. אחרי שהדשבורד נטען - לחץ R5.</div>
+        <div class="step-cmd">🖥️ https://localhost:5000/dashboard ← ואז לחץ R5</div>
+        <div class="step-time">⏱ כ-10 שניות</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">קרא והחלט</div>
+        <div class="step-desc">ודא ש-IBKR מציג <strong>ONLINE ירוק</strong>. בדוק את ה-VIX ואת הרמזור. אם ירוק - חפש ETF עם ציון 85+.</div>
+        <div class="step-cmd">✅ IBKR ONLINE ירוק + VIX מתחת 20 = מותר לסחור</div>
+        <div class="step-time">⏱ כ-2 דקות</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-top:20px;">
+    <div style="font-size:15px;font-weight:800;margin-bottom:16px;">🔧 פתרון בעיות נפוצות</div>
+    <table class="t-table">
+      <thead><tr><th>בעיה</th><th>פתרון</th></tr></thead>
+      <tbody>
+        <tr><td class="t-prob">ERR_CONNECTION_REFUSED</td><td>Gateway לא רץ - לחץ שוב על START_IBKR.bat</td></tr>
+        <tr><td class="t-prob">החלון השחור נסגר</td><td>לחץ שוב על START_IBKR.bat</td></tr>
+        <tr><td class="t-prob">2FA נכשל / פג זמן</td><td>לחץ "Resend notification" - אשר שוב תוך 60 שניות</td></tr>
+        <tr><td class="t-prob">R5 מציג OFFLINE</td><td>ודא שהתחברת קודם ב-localhost:5000</td></tr>
+        <tr><td class="t-prob">Gateway תפוס (Address in use)</td><td><span class="t-cmd">taskkill /F /IM java.exe</span> ואז הפעל שוב</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ 4. ציון ETF ═══════════════ -->
+<section id="etf">
+  <div class="s-tag">סריקה אוטומטית</div>
+  <div class="s-title">📊 ציון ETF - מה המספר אומר</div>
+  <p class="s-intro">הדשבורד סורק 9 קרנות אוטומטית ונותן לכל אחת ציון 0-100. הכלל פשוט: קנה רק מעל 85.</p>
+
+  <div class="score-bar">
+    <div class="sb fail"><span class="sb-n" style="color:var(--red);">0-54</span><span class="sb-l" style="color:var(--red);">❌ דלג - לא לגעת</span></div>
+    <div class="sb warn"><span class="sb-n" style="color:var(--orange);">55-84</span><span class="sb-l" style="color:var(--orange);">👁 עקוב - מעניין</span></div>
+    <div class="sb pass"><span class="sb-n" style="color:var(--green);">85+</span><span class="sb-l" style="color:var(--green);">✅ קנה - מוכן</span></div>
+  </div>
+
+  <div class="crit-grid">
+    <div class="crit">
+      <div class="crit-pct">35%</div>
+      <div class="crit-name">MA Position</div>
+      <div class="crit-desc">האם המחיר מעל ממוצע 50 הימים? ואיך מעל? ככל שיותר - ציון גבוה יותר.</div>
+    </div>
+    <div class="crit">
+      <div class="crit-pct">30%</div>
+      <div class="crit-name">RS Score</div>
+      <div class="crit-desc">האם הקרן ביצעה טוב יותר מה-SPY ב-20 הימים האחרונים?</div>
+    </div>
+    <div class="crit">
+      <div class="crit-pct">20%</div>
+      <div class="crit-name">Volume</div>
+      <div class="crit-desc">כמה אנשים קנו ומכרו? נפח גבוה = ביקוש אמיתי, לא מקרי.</div>
+    </div>
+    <div class="crit">
+      <div class="crit-pct">15%</div>
+      <div class="crit-name">Momentum</div>
+      <div class="crit-desc">לאיזה כיוון זזה ב-5 ימים? עלייה רצופה = תנע חיובי.</div>
+    </div>
+  </div>
+
+  <div class="alert g" style="margin-top:20px;">
+    <span class="ai">💡</span>
+    <div><strong>כלל ברזל:</strong> גם אם הרמזור ירוק - אל תקנה קרן עם ציון פחות מ-85. הציון מסנן 80% מהקרנות הרעות אוטומטית.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5. VETO ═══════════════ -->
+<section id="veto">
+  <div class="s-tag">הכלל הכי חשוב</div>
+  <div class="s-title">🔐 כלל ה-Veto - שני מפתחות לנעילה</div>
+  <p class="s-intro">כשמתקיימים שני תנאים ביחד - המסחר נעול. זה ההגנה הכי חשובה על הכסף שלך.</p>
+
+  <div class="veto-wrap">
+    <div class="veto-title">🔴 נעילה מלאה - NO TRADE</div>
+    <div class="veto-row">
+      <div class="veto-key">
+        <div class="vk-i">🔑</div>
+        <div class="vk-t">מפתח 1: VIX מעל 25</div>
+        <div class="vk-d">הפחד בשוק גבוה מהרגיל</div>
+      </div>
+      <div class="veto-plus">+</div>
+      <div class="veto-key">
+        <div class="vk-i">🔑</div>
+        <div class="vk-t">מפתח 2: Backwardation</div>
+        <div class="vk-d">השוק מצפה שהסערה תמשיך</div>
+      </div>
+      <div class="veto-plus">=</div>
+      <div class="veto-key" style="border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.05);">
+        <div class="vk-i">🚫</div>
+        <div class="vk-t" style="color:var(--red);">VETO מלא</div>
+        <div class="vk-d">אסור לסחור בכל מחיר</div>
+      </div>
+    </div>
+    <div class="veto-result">
+      <strong>💡 למה שני מפתחות?</strong> כדי למנוע אזעקות שווא. VIX=26 לבד = אזהרה. Backwardation לבד = שים לב. שניהם ביחד = ודאות גבוהה שהשוק בצרות אמיתיות.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6. סיכון ═══════════════ -->
+<section id="risk">
+  <div class="s-tag">כסף בטוח</div>
+  <div class="s-title">💰 ניהול סיכון - המספרים שלך</div>
+  <p class="s-intro">כלל ברזל: לעולם לא יותר מ-2% מהתיק בעסקה אחת. גם אם תפסיד 10 פעמים ברצף - עדיין יש לך 80% מהכסף.</p>
+
+  <div class="risk-formula">
+    <div class="rf">
+      <div class="rf-l">הון שלך (Net Equity)</div>
+      <div class="rf-v">₪719,235</div>
+    </div>
+    <div class="rf-op">×</div>
+    <div class="rf">
+      <div class="rf-l">כלל 2%</div>
+      <div class="rf-v">2%</div>
+    </div>
+    <div class="rf-op">=</div>
+    <div class="rf res">
+      <div class="rf-l">מקסימום לעסקה אחת</div>
+      <div class="rf-v">₪14,385</div>
+    </div>
+  </div>
+
+  <div class="ib-grid">
+    <div class="ib-card">
+      <div class="ib-l">מקסימום לעסקה אחת</div>
+      <div class="ib-v" style="color:var(--green);">₪14,385</div>
+      <div class="ib-d"><strong>לעולם לא יותר מ-₪14,385 בעסקה אחת.</strong> גם אם אתה בטוח ב-100% - הכלל הוא הכלל. ב-CAUTION (VIX 20-24) - חצי: ₪7,192.</div>
+    </div>
+    <div class="ib-card">
+      <div class="ib-l">Stop Loss יומי (8%)</div>
+      <div class="ib-v" style="color:var(--red);">₪57,539</div>
+      <div class="ib-d"><strong>אם הפסדת ₪57,539 ביום אחד</strong> - עצור הכל. צא מכל פוזיציה. חכה למחרת. זה לא כישלון - זה ניהול חכם.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 7. IBKR ═══════════════ -->
+<section id="ibkr">
+  <div class="s-tag">חשבון הבנק</div>
+  <div class="s-title">🏦 מה IBKR מראה - 4 מספרים</div>
+  <p class="s-intro">כשלוחצים R5 בדשבורד - מופיעים 4 מספרים מהחשבון שלך ב-Interactive Brokers.</p>
+
+  <div class="ib-grid">
+    <div class="ib-card">
+      <div class="ib-l">NET EQUITY - הון נזיל</div>
+      <div class="ib-v">₪719,235</div>
+      <div class="ib-d">הסכום הכולל - <strong>מזומן + ניירות ערך ביחד</strong>. זה "השווי האמיתי" של החשבון. כשמחשבים 2% - משתמשים במספר הזה.</div>
+    </div>
+    <div class="ib-card">
+      <div class="ib-l">BUYING POWER - כוח קנייה</div>
+      <div class="ib-v">₪717,865</div>
+      <div class="ib-d">כמה כסף <strong>פנוי לקנות עכשיו</strong>. אל תשתמש ביותר מ-60% ממנו. תמיד שמור כרית ביטחון.</div>
+    </div>
+    <div class="ib-card">
+      <div class="ib-l">DAY P&amp;L - רווח/הפסד היום</div>
+      <div class="ib-v" style="color:var(--green);">₪0+</div>
+      <div class="ib-d">כמה <strong>הרווחת או הפסדת היום</strong>. ירוק = רווח. אדום = הפסד. אם מגיע ל-₪57,539 מינוס - עצור הכל.</div>
+    </div>
+    <div class="ib-card">
+      <div class="ib-l">MARGIN USED - מינוף</div>
+      <div class="ib-v" style="color:var(--green);">₪0</div>
+      <div class="ib-d"><strong>0 = מצוין!</strong> זה אומר שאין הלוואה מהבנק. ב-STRESS MODE - לעולם אל תיכנס למינוף.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 8. PLAYBOOK ═══════════════ -->
+<section id="playbook">
+  <div class="s-tag">VIX מעל 25</div>
+  <div class="s-title">📋 Stress Playbook - מה לעשות עכשיו</div>
+  <p class="s-intro">מחקרים אקדמיים הוכיחו: אנומליות מסוימות <strong>עובדות טוב יותר</strong> ב-Stress, ואחרות <strong>הורסות את התיק</strong>.</p>
+
+  <div class="alert r">
+    <span class="ai">🔴</span>
+    <div><strong>עכשיו VIX ~25:</strong> הפלייבוק הזה פעיל. אל תסחור עם Momentum. התמקד ב-Quality ו-Reversal.</div>
+  </div>
+
+  <div class="pb-grid">
+    <div class="pb-card">
+      <div class="pb-head on">✅ הפעל - עובד ב-Stress</div>
+      <div class="pb-row">
+        <div><div class="pb-name">Short-Term Reversal</div><div class="pb-why">Sharpe 0.9 ב-Stress (vs 0.4 בנורמלי)</div></div>
+        <span class="pb-b b-on">חזק מאוד</span>
+      </div>
+      <div class="pb-row">
+        <div><div class="pb-name">Quality - GP/A</div><div class="pb-why">Novy-Marx Safe Haven: 35% מהתיק</div></div>
+        <span class="pb-b b-on">חזק</span>
+      </div>
+      <div class="pb-row">
+        <div><div class="pb-name">Value - B/M גבוה</div><div class="pb-why">Vollering 2016: +2.1% חודשי</div></div>
+        <span class="pb-b b-on">בינוני</span>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-head off">❌ כבה - מסוכן ב-Stress</div>
+      <div class="pb-row">
+        <div><div class="pb-name">Momentum</div><div class="pb-why">Momentum Crash: ירידה 40-80% בחודש!</div></div>
+        <span class="pb-b b-off">סכנה</span>
+      </div>
+      <div class="pb-row">
+        <div><div class="pb-name">Low-Volatility / BAB</div><div class="pb-why">Long leg נמכר עם השוק: -30-50%</div></div>
+        <span class="pb-b b-off">סכנה</span>
+      </div>
+      <div class="pb-row">
+        <div><div class="pb-name">Size (SMB)</div><div class="pb-why">נזילות נעלמת: alpha מוחק 20-40%</div></div>
+        <span class="pb-b b-off">סכנה</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 9. אנומליות ═══════════════ -->
+<section id="anomalies">
+  <div class="s-tag">הזדמנויות</div>
+  <div class="s-title">⚡ 4 אנומליות - מה לחפש ומתי לפעול</div>
+  <p class="s-intro">הדשבורד מזהה 4 דפוסים אוטומטית. כשאות מופיע - הדשבורד יציג "אות פעיל" בירוק.</p>
+
+  <div class="anom-list">
+    <div class="anom">
+      <div class="anom-top">
+        <div class="at-cell">🔥</div>
+        <div class="at-cell"><div class="at-l">שם</div><div class="at-v">VIX Spike Recovery</div></div>
+        <div class="at-cell"><div class="at-l">מתי פעיל</div><div class="at-v">VIX 25-40 + VVIX פחות מ-130</div></div>
+        <div class="at-cell"><div class="at-l">פעולה</div><div class="at-v" style="color:var(--green);">כנס ל-ETF עם ציון 85+</div></div>
+      </div>
+    </div>
+    <div class="anom">
+      <div class="anom-top">
+        <div class="at-cell">🎯</div>
+        <div class="at-cell"><div class="at-l">שם</div><div class="at-v">Mean Reversion</div></div>
+        <div class="at-cell"><div class="at-l">מתי פעיל</div><div class="at-v">ETF ירד 5%+ מ-MA50 ומתחיל לחזור</div></div>
+        <div class="at-cell"><div class="at-l">פעולה</div><div class="at-v" style="color:var(--green);">כניסה ב-50% פוזיציה</div></div>
+      </div>
+    </div>
+    <div class="anom">
+      <div class="anom-top">
+        <div class="at-cell">😱</div>
+        <div class="at-cell"><div class="at-l">שם</div><div class="at-v">Fear vs Greed</div></div>
+        <div class="at-cell"><div class="at-l">מתי פעיל</div><div class="at-v">VVIX מעל 110 + SPY ירד 3%+</div></div>
+        <div class="at-cell"><div class="at-l">פעולה</div><div class="at-v" style="color:var(--green);">קנה GLD + XLU (הגנות)</div></div>
+      </div>
+    </div>
+    <div class="anom">
+      <div class="anom-top">
+        <div class="at-cell">🔄</div>
+        <div class="at-cell"><div class="at-l">שם</div><div class="at-v">Sector Rotation</div></div>
+        <div class="at-cell"><div class="at-l">מתי פעיל</div><div class="at-v">ETF עולה 5%+ מעל SPY (20 יום)</div></div>
+        <div class="at-cell"><div class="at-l">פעולה</div><div class="at-v" style="color:var(--green);">כנס לסקטור המוביל</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  VVIX Swing Sniper v9.2 · אבי חזן · U24234851 · 01.04.2026<br>
+  מדריך לימודי בלבד · לא מהווה ייעוץ השקעות · ההחלטה הסופית תמיד שלך
+</footer>
+
+
+
+</body></html>
